@@ -1,0 +1,171 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-voxa-void: #03091a;
+  --color-voxa-surface: #07122b;
+  --color-voxa-card: #0b1b3d;
+  --color-voxa-cyan: #00b8ff;
+  --color-voxa-blue: #1d6bff;
+  --color-voxa-gold: #f5b82e;
+}
+
+:root {
+  color-scheme: dark;
+  --voxa-bg: #03091a;
+  --voxa-surface: #07122b;
+  --voxa-elevated: #0d1f44;
+  --voxa-border: rgba(56, 189, 248, 0.14);
+  --voxa-border-strong: rgba(0, 184, 255, 0.32);
+  --voxa-cyan: #00b8ff;
+  --voxa-gold: #f5b82e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  background-color: var(--voxa-bg);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3,
+.font-display {
+  font-family: "Outfit", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.pb-safe {
+  padding-bottom: max(env(safe-area-inset-bottom), 0px);
+}
+
+.pt-safe {
+  padding-top: max(env(safe-area-inset-top), 0px);
+}
+
+/* Custom subtle midnight scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 184, 255, 0.36);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Splash & brand keyframes (compositor-only) */
+@keyframes voxaFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.02);
+  }
+}
+
+@keyframes voxaOrbit {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes voxaFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px);
+  }
+}
+
+@keyframes voxaProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes voxaWaveBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-voxa-float {
+  animation: voxaFloat 3.6s ease-in-out infinite;
+}
+
+.animate-voxa-orbit {
+  animation: voxaOrbit 10s linear infinite;
+}
+
+.animate-voxa-fade-up {
+  animation: voxaFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-voxa-progress {
+  transform-origin: left center;
+  animation: voxaProgress 1.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.voxa-glow-logo {
+  box-shadow:
+    0 0 0 1px rgba(0, 184, 255, 0.4),
+    0 0 38px rgba(0, 184, 255, 0.38),
+    0 18px 48px rgba(0, 0, 0, 0.65);
+}
+
+.voxa-glow-btn {
+  box-shadow: 0 8px 26px rgba(0, 148, 255, 0.34);
+}
+
+.voxa-surface-glass {
+  background: rgba(7, 18, 43, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-voxa-float,
+  .animate-voxa-orbit,
+  .animate-voxa-fade-up,
+  .animate-voxa-progress {
+    animation: none !important;
+  }
+}
